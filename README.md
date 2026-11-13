@@ -9,7 +9,7 @@ It has your assigned distance (close, medium or far), the stacks you can choose 
 ## In this repo
 
 - **This spec.**
-- **`skills.json`:** the skill graph, a simplified version of Proxify's skill taxonomy. [TBC with Sam: describe `parent_id` — parent skill or prerequisite?] It stays the same for the whole event.
+- **`skills.json`:** the skill graph, a simplified version of Proxify's skill taxonomy. Each skill's `parent_id` is its category in the taxonomy, or `null` for a top-level skill. It stays the same for the whole event.
 - **`DECISION_LOG.md`:** the decision log template.
 - **`STACK_TIERS.md`:** the stack tiers table, showing the stacks in each distance for every home stack.
 
@@ -22,10 +22,10 @@ All five core capabilities must be shown working on screen in your demo. Designi
 | Capability | It must |
 |---|---|
 | Skill profile | Store a developer's skills, levels, experience and goal (a role, a project or a new stack). |
-| Gap analysis | List the skills missing for the goal, using only skills from the skill graph. |
-| Learning path | Order the missing skills into steps, prerequisites first, within a time budget. The path must show how long it takes. How you handle the time budget is up to you: fixed, a few options such as fast, medium or slow, or dynamic. How you estimate time per step is your design too. |
+| Gap analysis | List the skills missing for the goal, starting from the skill graph. You can add other technologies, for example as prerequisites. |
+| Learning path | Order the missing skills into steps, prerequisites first, within a time budget. Which skills are prerequisites is your design. The path must show how long it takes. How you handle the time budget is up to you: fixed, a few options such as fast, medium or slow, or dynamic. How you estimate time per step is your design too. |
 | Progress check | Mark finished steps as done, work out what comes next, and recalculate the time left against the budget. Saving progress across restarts is your choice. |
-| Agent feature | Use an LLM to generate or explain part of the path. Keep to skills from the graph and prerequisites first. Show an error or fall back when an LLM call fails. Call the LLM only where plain code can't do the job, with a token limit on each call. |
+| Agent feature | Use an LLM to generate or explain part of the path. Keep to the skills your service works with, prerequisites first. Show an error or fall back when an LLM call fails. Call the LLM only where plain code can't do the job, with a token limit on each call. |
 
 ## Interface and running it
 
