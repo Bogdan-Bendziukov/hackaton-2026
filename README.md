@@ -1,6 +1,6 @@
 # Build learning paths in an unfamiliar stack
 
-Everything you need to build and submit. The skill graph and the decision log template sit next to this file. Questions go to the #hackathons channel in the network Slack; clarifications are shared with everyone.
+Everything you need to build and submit. The skill graph and the decision log template sit next to this file. 
 
 ## Your kickoff email
 
@@ -31,13 +31,12 @@ All five core capabilities must be shown working on screen in your demo. Designi
 
 - Any interface works: API, command line or UI.
 - Your README explains how to run it locally.
-- We don't run your service during the hackathon. It's judged from your demo and your code.
 
 ## Submission checklist
 
 | Item | What we need |
 |---|---|
-| Repository | A link to your code, in the Proxify Hackathons org or your own public repo. |
+| Repository | A link to your code, in the Proxify Hackathons GitHub organisation or your own public repo. |
 | README | Names the stack you built in and explains how to run the service locally. |
 | Stack | The stack you built in, entered in the submission form. |
 | Demo video | Up to 3 minutes, screen recording only. All five core capabilities running on screen. Host it anywhere (YouTube, Vimeo, Loom) and send the link. |
@@ -50,4 +49,4 @@ If your tool keeps no session logs, you can still take part. The parts of the ag
 
 - Your first commit comes after kickoff. Public templates, generators and libraries are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
 - Build in one of the stacks from your assigned distance. Entries built outside it can't place.
-- Deadline: [date and time, CET], the same for every time zone.
+- Deadline: Wed 9 Dec, 09:00 CET.
