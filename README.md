@@ -1,8 +1,8 @@
-# Build learning paths in an unfamiliar stack
+# Go beyond your stack – build learning paths in an unfamiliar stack
 
-Everything you need to build and submit. The skill graph and the decision log template sit next to this file. 
+Everything you need to build and submit. The skill graph and the decision log template sit next to this file. Questions go to the [#hackathon-2026](https://proxify.slack.com/archives/C0CM2646JDD) channel in the network Slack.
 
-## Your kickoff email
+## Your kick-off email
 
 It has your assigned distance (close, medium or far), the stacks you can choose from within it, and the link to this repo.
 
@@ -27,6 +27,10 @@ All five core capabilities must be shown working on screen in your demo. Designi
 | Progress check | Mark finished steps as done, work out what comes next, and recalculate the time left against the budget. Saving progress across restarts is your choice. |
 | Agent feature | Use an LLM to generate or explain part of the path. Keep to the skills your service works with, prerequisites first. Show an error or fall back when an LLM call fails. Call the LLM only where plain code can't do the job, with a token limit on each call. |
 
+## Extensions
+
+Done with the five core capabilities? Go further with features of your own, and show each one in your video. Extensions don't add points, but if two shortlisted entries are tied, the one with more extensions wins.
+
 ## Interface and running it
 
 - Any interface works: API, command line or UI.
@@ -47,6 +51,6 @@ If your tool keeps no session logs, you can still take part. The parts of the ag
 
 ## Rules reminder
 
-- Your first commit comes after kickoff. Public templates, generators and libraries are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
+- Your first commit comes after kick-off. Public templates, generators, and libraries are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
 - Build in one of the stacks from your assigned distance. Entries built outside it can't place.
 - Deadline: Wed 9 Dec, 09:00 CET.
