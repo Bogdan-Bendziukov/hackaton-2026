@@ -13,7 +13,7 @@ It has your assigned distance (close, medium or far), the stacks you can choose 
 - **`DECISION_LOG.md`:** the decision log template.
 - **`STACK_TIERS.md`:** the stack tiers table, showing the stacks in each distance for every home stack.
 
-The repo is private and shared with you read-only. Clone it; forking is turned off.
+Clone this repo to start. Your first commit comes after kick-off.
 
 ## The five core capabilities
 
