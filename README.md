@@ -49,6 +49,10 @@ Done with the five core capabilities? Go further with features of your own, and 
 
 If your tool keeps no session logs, you can still take part. The parts of the agentic practice review that need logs will score zero.
 
+## Where to submit
+
+Submit from the challenge page in the Proxify Hackathons app, before Wed 9 Dec, 09:00 CET. Results come on Mon 14 Dec, 12:00 CET.
+
 ## Rules reminder
 
 - Your first commit comes after kick-off. Public templates, generators, and libraries are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
