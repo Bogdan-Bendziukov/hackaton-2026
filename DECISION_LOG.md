@@ -29,7 +29,7 @@ git log --grep="Decision: D4" --oneline
 git log --oneline -- DECISION_LOG.md
 ```
 
-The first command should list the commits for that decision. The second should show this file growing over the three days, not appearing in one commit at the end.
+The first command should list the commits for that decision. The second should show this file growing over the five days, not appearing in one commit at the end.
 
 ## About your build
 
@@ -47,7 +47,7 @@ Copy the block below once per decision.
 
 ### D1. Title of the decision
 
-- **When:** day 1, 2 or 3
+- **When:** day 1, 2, 3, 4 or 5
 - **Area:** for example architecture, data, testing, tooling, interface, agent setup
 - **Context:** what problem or question you faced
 - **Options considered:** the alternatives you weighed, at least two
@@ -77,4 +77,4 @@ Copy the block below once per decision.
 
 ## Anything else
 
-Optional: known limitations, shortcuts you took because of the 3-day window, or what you'd build next.
+Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
