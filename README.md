@@ -2,9 +2,9 @@
 
 Everything you need to build and submit. The skill graph and the decision log template sit next to this file. Questions go to the [#hackathon-2026](https://proxify.slack.com/archives/C0CM2646JDD) channel in the network Slack.
 
-## Your kick-off email
+## Your distance and stacks
 
-It has your assigned distance (close, medium or far), the stacks you can choose from within it, and the link to this repo.
+Your distance (close, medium, or far) and the stacks you can build in are on your dashboard in the Proxify Hackathons app.
 
 ## In this repo
 
@@ -13,7 +13,7 @@ It has your assigned distance (close, medium or far), the stacks you can choose 
 - **`DECISION_LOG.md`:** the decision log template.
 - **`STACK_TIERS.md`:** the stack tiers table, showing the stacks in each distance for every home stack.
 
-Clone this repo to start. Your first commit comes after kick-off.
+Clone this repo, then copy these files into your own new repository and build there. You can't push to this one. Your first commit in your own repository comes after kick-off.
 
 ## The five core capabilities
 
@@ -40,7 +40,7 @@ Done with the five core capabilities? Go further with features of your own, and 
 
 | Item | What we need |
 |---|---|
-| Repository | A link to your code, in the Proxify Hackathons GitHub organisation or your own public repo. |
+| Repository | A link to your code in your own public repository. |
 | README | Names the stack you built in and explains how to run the service locally. |
 | Stack | The stack you built in, entered in the submission form. |
 | Demo video | Up to 3 minutes, screen recording only. All five core capabilities running on screen. Host it anywhere (YouTube, Vimeo, Loom) and send the link. |
