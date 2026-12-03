@@ -14,7 +14,7 @@ Your distance (close, medium, or far) and available stacks are on your dashboard
 
 - **`README.md`**: the one you and your agents are reading now.
 - **`skills.json`:** the skill graph, a simplified version of Proxify's skill taxonomy.
-- **`DECISION_LOG.md`:** the decision log template.
+- **`.worklog/README.md`:** the work log template.
 - **`STACK_TIERS.md`:** the stack tiers table, showing the stacks in each distance for every home stack.
 
 Clone this repo, then copy these files into your own new repository and build there. You can't push to this one. Your first commit in your own repository comes after kick-off.
