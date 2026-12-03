@@ -26,7 +26,7 @@ Check your links before you submit:
 
 ```
 git log --grep="Decision: D4" --oneline
-git log --oneline -- DECISION_LOG.md
+git log --oneline -- .worklog/README.md
 ```
 
 The first command should list the commits for that decision. The second should show this file growing over the five days, not appearing in one commit at the end.

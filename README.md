@@ -19,6 +19,12 @@ Your distance (close, medium, or far) and available stacks are on your dashboard
 
 Clone this repo, then copy these files into your own new repository and build there. You can't push to this one. Your first commit in your own repository comes after kick-off.
 
+## What you need
+
+You need git and a coding agent signed in with your own account.
+
+**Never keep a secret.** No keys, tokens or `.env` values in your repo, your logs or the data your service stores.
+
 ## The five core capabilities of your solution
 
 All five core capabilities must be shown working on screen in your demo.
@@ -30,6 +36,8 @@ All five core capabilities must be shown working on screen in your demo.
 | Learning path | Show the path to achieve the missing skills. |
 | Progress check | Tell when a step is done, what comes next, and what happens if the path changes. |
 | Agent feature | Show how the use of LLM/agent changes the experience. |
+
+Judges score every entry the same way. Your video must show the five core capabilities working. Then we score how idiomatic your code is in the stack you built in, and how well your agent feature works, including when an LLM call fails.
 
 ## Extensions
 
@@ -49,7 +57,8 @@ Done with the five core capabilities? Go further with features of your own, and 
 | Stack | The stack you built in, entered in the submission form. |
 | Demo video | Up to 3 minutes, screen recording only. All five core capabilities running on screen. Host it anywhere (YouTube, Vimeo, Loom) and send the link. |
 | Decision log | Your main decisions and why you made them. Use the template, keep it under 200 lines, and be kind to the humans that will read it. |
-| Agent files | Your agent configuration as it lives in your repo (for example AGENTS.md, hooks, plugins, a `.claude` folder), plus any session logs your tool keeps. There's no set format. |
+| Agent files | Your agent configuration as it lives in your repo (for example AGENTS.md, hooks, plugins, a `.claude` folder), plus any session logs your tool keeps. There's no set format. Remove paths, emails and account IDs from your logs before you submit. |
+| Git history | Keep it as it is: don't squash, rebase or force-push. |
 
 If your tool keeps no session logs, you can still submit your solution. The downside is that your agentic engineering practice will not be reviewed.
 
@@ -59,6 +68,8 @@ Submit using the challenge page in the Proxify Hackathons app, **before Wed 9 De
 
 ## Rules reminder
 
-- Your first commit comes after kick-off. Public templates, generators, libraries, plugins, and skills are fine. Any earlier code you wrote isn't.
+- Solo.
+- No client code or client data in your repo, your video or your examples.
+- Your first commit comes after kick-off. Public templates, generators, libraries, plugins, and skills are fine; your own earlier code isn't, unless it's a public plugin or skill you wrote that other people already use.
 - Build in one of the stacks that was assigned based on your distance tier. Solutions built in a different stack are discarded.
 - Deadline: Wed 9 Dec, 09:00 CET.
