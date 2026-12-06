@@ -1,0 +1,98 @@
+[
+  {
+    "id": "backend",
+    "name": "Backend",
+    "type": "role",
+    "skill_ids": [33, 49, 14, 13, 377]
+  },
+  {
+    "id": "frontend",
+    "name": "Frontend",
+    "type": "role",
+    "skill_ids": [21, 22, 9, 26]
+  },
+  {
+    "id": "fullstack",
+    "name": "Fullstack",
+    "type": "role",
+    "skill_ids": [21, 22, 9, 33, 49, 14]
+  },
+  {
+    "id": "platform-engineer",
+    "name": "Platform Engineer",
+    "type": "role",
+    "skill_ids": [233, 1183, 204, 13, 88, 17, 152]
+  },
+  {
+    "id": "ship-small-api",
+    "name": "Ship a small API",
+    "type": "project",
+    "skill_ids": [33, 49, 5, 377]
+  },
+  {
+    "id": "build-dashboard",
+    "name": "Build a dashboard",
+    "type": "project",
+    "skill_ids": [21, 22, 9, 26, 70]
+  },
+  {
+    "id": "deploy-web-app",
+    "name": "Deploy a web app",
+    "type": "project",
+    "skill_ids": [13, 17, 233, 1183]
+  },
+  {
+    "id": "auth-service",
+    "name": "Add auth to an API",
+    "type": "project",
+    "skill_ids": [33, 49, 1203, 19]
+  },
+  {
+    "id": "data-pipeline",
+    "name": "Small data pipeline",
+    "type": "project",
+    "skill_ids": [75, 14, 13]
+  },
+  {
+    "id": "lamp-stack",
+    "name": "LAMP",
+    "type": "new_stack",
+    "skill_ids": [204, 1, 5, 4]
+  },
+  {
+    "id": "mern-stack",
+    "name": "MERN",
+    "type": "new_stack",
+    "skill_ids": [12, 49, 9, 33]
+  },
+  {
+    "id": "mean-stack",
+    "name": "MEAN",
+    "type": "new_stack",
+    "skill_ids": [12, 49, 181, 33]
+  },
+  {
+    "id": "mevn-stack",
+    "name": "MEVN",
+    "type": "new_stack",
+    "skill_ids": [12, 49, 10, 33]
+  },
+  {
+    "id": "typescript-stack",
+    "name": "TypeScript / Node",
+    "type": "new_stack",
+    "skill_ids": [26, 33, 49]
+  },
+  {
+    "id": "django-stack",
+    "name": "Django",
+    "type": "new_stack",
+    "skill_ids": [75, 57, 14]
+  },
+  {
+    "id": "nextjs-stack",
+    "name": "Next.js",
+    "type": "new_stack",
+    "skill_ids": [26, 9, 113, 33]
+  }
+]

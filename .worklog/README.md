@@ -35,45 +35,25 @@ The first command should list the commits for that decision. The second should s
 
 | | |
 |---|---|
-| Stack you built in | |
-| Interface (API, CLI, UI, other) | |
-| Coding agent(s) and model(s) | |
-| LLM used in the agent feature | |
+| Stack you built in | TypeScript (Node.js) |
+| Interface (API, CLI, UI, other) | UI (one page) plus JSON API |
+| Coding agent(s) and model(s) | Cursor |
+| LLM used in the agent feature | OpenAI-compatible chat (optional; default gpt-4o-mini) |
 | Extensions built, if any | |
 
 ## Decisions
 
-Copy the block below once per decision.
-
-### D1. Title of the decision
-
-- **When:** day 1, 2, 3, 4 or 5
-- **Area:** for example architecture, data, testing, tooling, interface, agent setup
-- **Context:** what problem or question you faced
-- **Options considered:** the alternatives you weighed, at least two
-- **Choice:** what you went with
-- **Why:** the reasons, including trade-offs you accepted
-- **Agent's role:** what you asked your coding agent to do here, and where you steered, corrected or overruled it
-- **Commits:** short hashes of the commits tagged `Decision: D1`, filled in as you go
-- **Looking back:** would you decide the same way? What would you change with more time?
-
----
-
-### Example
-
-*Delete this example before you submit.*
-
-### D1. Use one shared formatter config instead of editor defaults
+### D1. One Node server plus local SQLite
 
 - **When:** day 1
-- **Area:** tooling
-- **Context:** files written by the agent and by me were formatted differently, which made diffs noisy.
-- **Options considered:** rely on editor defaults; add a formatter with a config file in the repo.
-- **Choice:** a formatter with a config file, run before every commit.
-- **Why:** clean diffs make the agent's changes easier to review. Trade-off: one extra setup step.
-- **Agent's role:** I asked the agent to add the config and reformat the repo, then checked that only whitespace changed.
-- **Commits:** `a1b2c3d`, `e4f5a6b`
-- **Looking back:** same choice. I'd set it up before the first commit next time.
+- **Area:** architecture, data
+- **Context:** The app must store users and keep an LLM API key off the client. A static site alone cannot do both safely. Hosting a remote database would add accounts and setup for anyone who only needs to run the demo locally.
+- **Options considered:** static site with client-only state; Node server with a hosted database (MySQL/cloud); Node server with a local SQLite file.
+- **Choice:** one small Express server in TypeScript, with SQLite as a local file (`data/app.db`).
+- **Why:** `npm install` and `npm run dev` is enough for judges and for recording. The key stays on the server. No Docker, cloud account, or separate DB install. Trade-off: the database is a single machine file, not multi-instance.
+- **Agent's role:** Asked the agent to scaffold the server, SQLite layer, and docs around this choice; steered away from hosted DB and from putting secrets in the browser.
+- **Commits:** `280a734`
+- **Looking back:** Same choice for a local demo. A hosted store would only matter if we needed shared multi-user hosting.
 
 ## Anything else
 
