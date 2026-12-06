@@ -52,7 +52,7 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** one small Express server in TypeScript, with SQLite as a local file (`data/app.db`).
 - **Why:** `npm install` and `npm run dev` is enough for judges and for recording. The key stays on the server. No Docker, cloud account, or separate DB install. Trade-off: the database is a single machine file, not multi-instance.
 - **Agent's role:** Asked the agent to scaffold the server, SQLite layer, and docs around this choice; steered away from hosted DB and from putting secrets in the browser.
-- **Commits:** `280a734`
+- **Commits:** `e7c2bdd`
 - **Looking back:** Same choice for a local demo. A hosted store would only matter if we needed shared multi-user hosting.
 
 ## Anything else
