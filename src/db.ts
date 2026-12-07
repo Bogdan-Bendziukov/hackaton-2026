@@ -152,7 +152,11 @@ export function isSkillLevel(value: unknown): value is SkillLevel {
   return typeof value === "string" && (SKILL_LEVELS as readonly string[]).includes(value);
 }
 
-/** Create or update a user profile by name, replacing skills and goal skills. */
+/**
+ * Create or update a user profile by name, replacing skills and goal skills.
+ * Name is the user key: the same name updates that user and keeps mark-as-done
+ * progress; a second/different name starts another user with empty progress.
+ */
 export function upsertProfile(input: UpsertProfileInput): UserProfile {
   const database = getDb();
   const now = new Date().toISOString();
@@ -182,10 +186,13 @@ export function upsertProfile(input: UpsertProfileInput): UserProfile {
         );
       database.prepare("DELETE FROM user_skills WHERE user_id = ?").run(existing.id);
       database.prepare("DELETE FROM user_goal_skills WHERE user_id = ?").run(existing.id);
+      // Do not clear completed_steps: same name keeps mark-as-done across new
+      // stacks/roles. Only a different name creates another user (insert below).
       replaceUserSkills(database, existing.id, input);
       return existing.id;
     }
 
+    // New name → new user; completed_steps start empty.
     const result = database
       .prepare(
         `INSERT INTO users (name, goal_type, goal_name, goal_preset_id, created_at, updated_at)
