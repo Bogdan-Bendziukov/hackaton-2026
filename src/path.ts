@@ -4,8 +4,11 @@ import {
   getProfileByName,
   markStepComplete,
   markStepIncomplete,
+  setAgentChat,
+  setAgentPath,
   setLastPath,
   upsertProfile,
+  type AgentChatBubble,
   type KnownSkill,
   type SkillLevel,
   type UpsertProfileInput,
@@ -29,6 +32,8 @@ import {
 
 export type LearningPath = {
   steps: PathStep[];
+  tree_steps: PathStep[];
+  agent_adjusted: boolean;
   current: PathStep | null;
   next: PathStep | null;
   completed_skill_ids: number[];
@@ -40,10 +45,14 @@ export function buildLearningPath(
   profile: UserProfile,
   options: { recordPath?: boolean } = {},
 ): LearningPath {
-  const steps = computeGapPath(
+  const treeSteps = computeGapPath(
     profile.goal.skill_ids,
     profile.skills.map((skill) => skill.skill_id),
   );
+  const steps = profile.agent_path_skill_ids.length
+    ? stepsFromSkillIds(profile.agent_path_skill_ids, treeSteps)
+    : treeSteps;
+  const agentAdjusted = profile.agent_path_skill_ids.length > 0;
 
   const completed = new Set(profile.completed_skill_ids);
   const pathIds = steps.map((step) => step.id);
@@ -57,11 +66,68 @@ export function buildLearningPath(
 
   return {
     steps,
+    tree_steps: treeSteps,
+    agent_adjusted: agentAdjusted,
     current: pending[0] ?? null,
     next: pending[1] ?? null,
     completed_skill_ids: completedOnPath,
     change,
   };
+}
+
+/** Persist an agent-adjusted path and append the exchange to chat history. */
+export function persistAgentAdjustment(input: {
+  name: string;
+  prompt: string;
+  reply: string;
+  adjusted: boolean;
+  skill_ids: number[];
+}): {
+  profile: UserProfile;
+  path: LearningPath;
+} {
+  const profile = getProfileByName(input.name);
+  if (!profile) throw new Error("Profile not found");
+
+  if (input.adjusted && input.skill_ids.length > 0) {
+    setAgentPath(profile.id, input.skill_ids);
+    setLastPath(profile.id, input.skill_ids);
+  }
+
+  const chat: AgentChatBubble[] = [
+    ...profile.agent_chat,
+    { role: "user", text: input.prompt },
+    {
+      role: "agent",
+      text: input.reply,
+      ...(input.adjusted ? { success: true } : {}),
+    },
+  ];
+  setAgentChat(profile.id, chat);
+
+  const updated = getProfileById(profile.id);
+  if (!updated) throw new Error("Profile not found");
+  const path = buildLearningPath(updated, { recordPath: false });
+  return { profile: updated, path };
+}
+
+/** Build PathStep objects for skill ids, reusing tree-path reasons when possible. */
+function stepsFromSkillIds(ids: number[], treePath: PathStep[]): PathStep[] {
+  const byId = new Map(treePath.map((step) => [step.id, step]));
+  const steps: PathStep[] = [];
+
+  for (const id of ids) {
+    const existing = byId.get(id);
+    if (existing) {
+      steps.push(existing);
+      continue;
+    }
+    const skill = getSkill(id);
+    if (!skill) continue;
+    steps.push({ ...skill, reason: "Suggested by the agent" });
+  }
+
+  return steps;
 }
 
 /** Validate a save request, persist the profile, and return the new path. */

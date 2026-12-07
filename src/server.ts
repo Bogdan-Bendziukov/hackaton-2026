@@ -9,6 +9,7 @@ import {
   completeStep,
   incompleteStep,
   loadProfilePath,
+  persistAgentAdjustment,
   saveProfileAndPath,
 } from "./path.js";
 import { listSkills, loadSkills } from "./skills.js";
@@ -145,16 +146,30 @@ app.post("/api/agent", async (req, res) => {
       return;
     }
 
+    const treePath = loaded.path.tree_steps.length
+      ? loaded.path.tree_steps
+      : loaded.path.steps;
+
     const result = await adjustLearningPath({
       prompt,
-      tree_path: loaded.path.steps,
+      tree_path: treePath,
       known_skill_ids: loaded.profile.skills.map((skill) => skill.skill_id),
+    });
+
+    const saved = persistAgentAdjustment({
+      name,
+      prompt,
+      reply: result.reply,
+      adjusted: result.adjusted,
+      skill_ids: result.skill_ids,
     });
 
     res.json({
       ...result,
-      path: loaded.path,
-      profile: loaded.profile,
+      steps: saved.path.steps,
+      skill_ids: saved.path.steps.map((step) => step.id),
+      path: saved.path,
+      profile: saved.profile,
     });
   } catch (error) {
     res.status(500).json({ error: errorMessage(error) });

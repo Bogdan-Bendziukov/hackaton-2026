@@ -182,6 +182,12 @@ function handleCloseCongrats() {
   els.congratsOverlay.classList.add("hidden");
 }
 
+/** Dismiss completion and open the profile form for a new goal. */
+function handleStartNewJourney() {
+  handleCloseCongrats();
+  handleEditProfile();
+}
+
 function updateNextLine({ allowCelebrate = true } = {}) {
   if (!state.profileName) {
     els.nextLine.textContent = "Save a profile to begin the expedition.";
@@ -884,7 +890,7 @@ async function boot() {
   els.agentTab.addEventListener("click", handleOpenAgent);
   els.btnHideAgent.addEventListener("click", handleHideAgent);
   els.btnAsk.addEventListener("click", handleAskAgent);
-  els.btnCongratsClose.addEventListener("click", handleCloseCongrats);
+  els.btnCongratsClose.addEventListener("click", handleStartNewJourney);
   els.congratsOverlay.addEventListener("click", (event) => {
     if (event.target === els.congratsOverlay) handleCloseCongrats();
   });

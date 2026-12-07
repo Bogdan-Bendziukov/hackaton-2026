@@ -12,6 +12,12 @@ export type KnownSkill = {
   years: number;
 };
 
+export type AgentChatBubble = {
+  role: "user" | "agent";
+  text: string;
+  success?: boolean;
+};
+
 export type UserRow = {
   id: number;
   name: string;
@@ -19,6 +25,8 @@ export type UserRow = {
   goal_name: string | null;
   goal_preset_id: string | null;
   last_path_json: string | null;
+  agent_path_json: string | null;
+  agent_chat_json: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -35,6 +43,8 @@ export type UserProfile = {
   };
   completed_skill_ids: number[];
   last_path_skill_ids: number[];
+  agent_path_skill_ids: number[];
+  agent_chat: AgentChatBubble[];
   created_at: string;
   updated_at: string;
 };
@@ -85,6 +95,8 @@ function migrate(database: Database.Database): void {
       goal_name TEXT,
       goal_preset_id TEXT,
       last_path_json TEXT,
+      agent_path_json TEXT,
+      agent_chat_json TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
@@ -111,6 +123,21 @@ function migrate(database: Database.Database): void {
       PRIMARY KEY (user_id, skill_id)
     );
   `);
+
+  ensureColumn(database, "users", "agent_path_json", "TEXT");
+  ensureColumn(database, "users", "agent_chat_json", "TEXT");
+}
+
+/** Add a column to an existing table when an older DB is missing it. */
+function ensureColumn(
+  database: Database.Database,
+  table: string,
+  column: string,
+  definition: string,
+): void {
+  const columns = database.prepare(`PRAGMA table_info(${table})`).all() as Array<{ name: string }>;
+  if (columns.some((row) => row.name === column)) return;
+  database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
 }
 
 /** Close the open database connection. */
@@ -141,7 +168,8 @@ export function upsertProfile(input: UpsertProfileInput): UserProfile {
       database
         .prepare(
           `UPDATE users
-           SET name = ?, goal_type = ?, goal_name = ?, goal_preset_id = ?, updated_at = ?
+           SET name = ?, goal_type = ?, goal_name = ?, goal_preset_id = ?,
+               agent_path_json = NULL, updated_at = ?
            WHERE id = ?`,
         )
         .run(
@@ -244,17 +272,41 @@ export function getProfileById(id: number): UserProfile | null {
       skill_ids: goalSkills.map((row) => row.skill_id),
     },
     completed_skill_ids: completed.map((row) => row.skill_id),
-    last_path_skill_ids: parseLastPath(user.last_path_json),
+    last_path_skill_ids: parseIdList(user.last_path_json),
+    agent_path_skill_ids: parseIdList(user.agent_path_json),
+    agent_chat: parseAgentChat(user.agent_chat_json),
     created_at: user.created_at,
     updated_at: user.updated_at,
   };
 }
 
-/** Parse stored last-path JSON into skill ids. */
-function parseLastPath(raw: string | null): number[] {
+/** Parse stored JSON into a list of skill ids. */
+function parseIdList(raw: string | null): number[] {
   if (!raw) return [];
   try {
-    return JSON.parse(raw) as number[];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((value) => Number(value)).filter((id) => Number.isInteger(id));
+  } catch {
+    return [];
+  }
+}
+
+/** Parse stored agent chat JSON into bubble objects. */
+function parseAgentChat(raw: string | null): AgentChatBubble[] {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((item) => {
+      if (!item || typeof item !== "object") return [];
+      const row = item as Record<string, unknown>;
+      if (row.role !== "user" && row.role !== "agent") return [];
+      if (typeof row.text !== "string") return [];
+      const bubble: AgentChatBubble = { role: row.role, text: row.text };
+      if (row.success === true) bubble.success = true;
+      return [bubble];
+    });
   } catch {
     return [];
   }
@@ -265,6 +317,24 @@ export function setLastPath(userId: number, skillIds: number[]): void {
   getDb()
     .prepare(`UPDATE users SET last_path_json = ?, updated_at = ? WHERE id = ?`)
     .run(JSON.stringify(skillIds), new Date().toISOString(), userId);
+}
+
+/** Persist or clear the agent-adjusted path skill ids. */
+export function setAgentPath(userId: number, skillIds: number[] | null): void {
+  getDb()
+    .prepare(`UPDATE users SET agent_path_json = ?, updated_at = ? WHERE id = ?`)
+    .run(
+      skillIds && skillIds.length > 0 ? JSON.stringify(skillIds) : null,
+      new Date().toISOString(),
+      userId,
+    );
+}
+
+/** Replace the saved agent chat history for a user. */
+export function setAgentChat(userId: number, bubbles: AgentChatBubble[]): void {
+  getDb()
+    .prepare(`UPDATE users SET agent_chat_json = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(bubbles), new Date().toISOString(), userId);
 }
 
 /** Mark a path skill as completed and return the updated profile. */
