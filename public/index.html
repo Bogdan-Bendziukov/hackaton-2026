@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skill Expedition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">Skill Expedition</h1>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="btn-edit-profile">Edit profile</button>
+        <button type="button" class="btn btn-stamp" id="btn-open-agent">Agent</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <p class="next-line" id="next-line">Save a profile to begin the expedition.</p>
+      <div class="change-banner" id="change-banner"></div>
+
+      <div class="map-wrap">
+        <div class="map-frame" id="map-frame">
+          <img class="map-art" src="/assets/expedition-map.jpg" alt="Fantasy expedition map from base camp to the edge" />
+          <svg class="path-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="markers" id="markers"></div>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+        </div>
+        <p class="path-note" id="path-note">Follow the trail in order — parents come before the skills that depend on them. Click a stop to mark it done and reveal what is next.</p>
+        <p class="empty-path" id="empty-path" hidden>No gap for this goal — every required skill is already on the profile.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="congrats-overlay hidden" id="congrats-overlay" role="dialog" aria-modal="true" aria-labelledby="congrats-title">
+    <div class="congrats-card">
+      <p class="congrats-stamp">COMPLETE</p>
+      <h2 id="congrats-title">Expedition complete</h2>
+      <p class="congrats-copy">Every stop on this path is done. Nice work — the map is yours.</p>
+      <button type="button" class="btn btn-ink" id="btn-congrats-close">Continue</button>
+    </div>
+  </div>
+
+  <button type="button" class="agent-tab" id="agent-tab" aria-label="Open agent">AGENT ▶</button>
+
+  <aside class="agent-panel" id="agent-panel" aria-label="Agent chat">
+    <div class="agent-head">
+      <h2>Agent</h2>
+      <button type="button" class="btn" id="btn-hide-agent" aria-label="Hide agent">Hide</button>
+    </div>
+    <div class="chat" id="chat"></div>
+    <p class="status-line warn" id="agent-status">Save a profile first, then ask the agent to adjust the path.</p>
+    <div class="composer">
+      <label for="prompt" class="field-label">Message</label>
+      <textarea id="prompt" placeholder="Save a profile to draft a message from your known skills."></textarea>
+      <button type="button" class="btn btn-ink" id="btn-ask">Ask agent</button>
+      <p class="hint">A missing or failing API key keeps the tree path and shows a clear status here.</p>
+    </div>
+  </aside>
+
+  <div class="overlay hidden" id="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <form class="tag-card" id="profile-form">
+      <button type="button" class="btn-close-profile" id="btn-close-profile" aria-label="Close profile">×</button>
+      <div class="profile-heading">
+        <h1 id="profile-title">Profile</h1>
+        <div class="stamp">READY</div>
+      </div>
+
+      <label class="field">
+        <span>Name</span>
+        <input type="text" id="name" name="name" required autocomplete="nickname" placeholder="Your name" />
+      </label>
+
+      <div class="field">
+        <span>Known skills</span>
+        <div class="chips" id="known-chips"></div>
+        <div class="add-row">
+          <div class="combo" id="known-combo">
+            <input type="text" id="known-search" placeholder="Search skills…" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="known-suggest" />
+            <button type="button" class="combo-toggle" id="known-combo-toggle" aria-label="Open skill list" tabindex="-1"></button>
+            <div class="suggest combo-menu" id="known-suggest" role="listbox"></div>
+          </div>
+          <select id="known-level" aria-label="Level">
+            <option value="learning">learning</option>
+            <option value="comfortable" selected>comfortable</option>
+            <option value="strong">strong</option>
+          </select>
+          <input type="number" id="known-years" min="0" step="0.5" placeholder="Years" aria-label="Years" style="max-width:88px" />
+          <button type="button" class="btn" id="btn-add-known">Add</button>
+        </div>
+        <p class="hint">Top skills open first; type to search the full tree.</p>
+      </div>
+
+      <label class="field">
+        <span>Goal type</span>
+        <select id="goal-type" name="goalType">
+          <option value="role" selected>role</option>
+          <option value="project">project</option>
+          <option value="new_stack">new stack</option>
+        </select>
+      </label>
+
+      <div class="field">
+        <span>Goal preset</span>
+        <div class="presets" id="presets"></div>
+        <div class="chips" id="goal-chips"></div>
+        <div class="add-row">
+          <div class="combo" id="goal-combo">
+            <input type="text" id="goal-search" placeholder="Search skills…" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="goal-suggest" />
+            <button type="button" class="combo-toggle" id="goal-combo-toggle" aria-label="Open skill list" tabindex="-1"></button>
+            <div class="suggest combo-menu" id="goal-suggest" role="listbox"></div>
+          </div>
+          <button type="button" class="btn" id="btn-add-goal">Add</button>
+        </div>
+        <p class="hint">Top skills open first; type to search the full tree.</p>
+      </div>
+
+      <p class="form-error" id="form-error"></p>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-ink" id="btn-save-profile">Begin expedition</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

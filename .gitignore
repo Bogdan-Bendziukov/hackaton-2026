@@ -5,3 +5,5 @@ data/
 *.db
 .DS_Store
 .cursor/
+mockup/
+scripts/
